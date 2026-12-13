@@ -1,0 +1,130 @@
+[2026-12-05 22:42:32,623][__main__][INFO] - optimizer:
+  _target_: holo.optim.DiscreteEvolution
+  mutation_prob: 0.00015
+  recombine_prob: 0.0882
+  num_particles: 10000
+  survival_quantile: 0.1
+test_function:
+  _target_: holo.test_functions.closed_form.Ehrlich
+  num_states: 32
+  dim: 32
+  num_motifs: 4
+  motif_length: 4
+  quantization: 4
+  noise_std: 0.0
+  negate: true
+  random_seed: 0
+random_seed: 0
+log_interval: 1
+log_level: info
+num_opt_steps: 10
+wandb_host: null
+wandb_mode: disabled
+project_name: sherpa
+exp_name: dry_run
+job_name: dummy-u3sj8q43
+__version__: unknown version
+dtype: float32
+output_dir: /content/drive/MyDrive/Project
+num_test_fns: 1
+max_sequences: null
+hyperparameter_ranges:
+  survival_quantile:
+  - 0.1
+
+[2026-12-05 22:42:33,083][__main__][INFO] - Current full config: {'optimizer': {'_target_': 'holo.optim.DiscreteEvolution', 'mutation_prob': 0.00015, 'recombine_prob': 0.0882, 'num_particles': 10000, 'survival_quantile': 0.1}, 'test_function': {'_target_': 'holo.test_functions.closed_form.Ehrlich', 'num_states': 32, 'dim': 32, 'num_motifs': 4, 'motif_length': 4, 'quantization': 4, 'noise_std': 0.0, 'negate': True, 'random_seed': 50494}, 'random_seed': 0, 'log_interval': 1, 'log_level': 'info', 'num_opt_steps': 10, 'wandb_host': None, 'wandb_mode': 'disabled', 'project_name': 'sherpa', 'exp_name': 'dry_run', 'job_name': 'dummy-u3sj8q43', '__version__': 'unknown version', 'dtype': 'float32', 'output_dir': '/content/drive/MyDrive/Project', 'num_test_fns': 1, 'max_sequences': None, 'hyperparameter_ranges': {'survival_quantile': [0.1]}}
+[2026-12-05 22:42:33,372][__main__][INFO] - Test function: Ehrlich(num_states=32, dim=32, num_motifs=4, motifs=[motif_0: [23, 21, 10, 27], motif_1: [14, 9, 31, 9], motif_2: [31, 29, 6, 21], motif_3: [10, 10, 8, 11]], spacings=[spacing_0: [2, 1, 3], spacing_1: [1, 2, 2], spacing_2: [2, 2, 1], spacing_3: [2, 3, 1]], quantization=4, noise_std=0.0, negate=True, random_seed=50494)
+[2026-12-05 22:42:34,501][__main__][INFO] - Known optimal solution: tensor([23, 23, 21, 10, 10, 10, 27, 14,  9,  9, 31, 31,  9, 31, 31, 29, 29,  6,
+        21, 10, 10, 10, 10, 10,  8, 11, 11, 11, 11, 11, 11, 11],
+       device='cuda:0')
+[2026-12-05 22:42:35,918][__main__][INFO] - Searching for solution with optimal value -1.0...
+[2026-12-05 22:42:43,372][root][INFO] - 44 total particles stored at iter 0.
+[2026-12-05 22:42:43,393][__main__][INFO] - Step 0: Loss -0.015625
+[2026-12-05 22:42:47,283][root][INFO] - 91 total particles stored at iter 1.
+[2026-12-05 22:42:47,284][__main__][INFO] - Step 1: Loss -0.015625
+[2026-12-05 22:42:51,163][root][INFO] - 132 total particles stored at iter 2.
+[2026-12-05 22:42:51,164][__main__][INFO] - Step 2: Loss -0.03125
+[2026-12-05 22:42:55,979][root][INFO] - 159 total particles stored at iter 3.
+[2026-12-05 22:42:55,980][__main__][INFO] - Step 3: Loss -0.03125
+[2026-12-05 22:42:59,823][root][INFO] - 191 total particles stored at iter 4.
+[2026-12-05 22:42:59,825][__main__][INFO] - Step 4: Loss -0.03125
+[2026-12-05 22:43:03,688][root][INFO] - 227 total particles stored at iter 5.
+[2026-12-05 22:43:03,689][__main__][INFO] - Step 5: Loss -0.03125
+[2026-12-05 22:43:08,202][root][INFO] - 265 total particles stored at iter 6.
+[2026-12-05 22:43:08,203][__main__][INFO] - Step 6: Loss -0.03125
+[2026-12-05 22:43:12,436][root][INFO] - 304 total particles stored at iter 7.
+[2026-12-05 22:43:12,437][__main__][INFO] - Step 7: Loss -0.03125
+[2026-12-05 22:43:16,298][root][INFO] - 323 total particles stored at iter 8.
+[2026-12-05 22:43:16,299][__main__][INFO] - Step 8: Loss -0.03125
+[2026-12-05 22:43:20,593][root][INFO] - 365 total particles stored at iter 9.
+[2026-12-05 22:43:20,594][__main__][INFO] - Step 9: Loss -0.03125
+[2026-12-05 22:43:20,596][__main__][INFO] - Best solution: tensor([12, 31,  2,  4, 15, 11, 14, 15, 12, 31, 11, 10, 25,  1, 21, 11, 19, 24,
+        22,  5, 17, 27,  1, 14, 31, 28, 16, 15, 11, 14, 16, 15],
+       device='cuda:0')
+[2026-12-05 22:43:20,601][root][INFO] - 365 particle and score pairs.
+[2026-12-05 22:43:20,615][root][INFO] - Writing 365 rows to /content/drive/MyDrive/Project/plain_pairs.jsonl.
+[2026-12-05 23:06:25,440][__main__][INFO] - optimizer:
+  _target_: holo.optim.DiscreteEvolution
+  mutation_prob: 0.00015
+  recombine_prob: 0.0882
+  num_particles: 10000
+  survival_quantile: 0.1
+test_function:
+  _target_: holo.test_functions.closed_form.Ehrlich
+  num_states: 32
+  dim: 32
+  num_motifs: 4
+  motif_length: 4
+  quantization: 4
+  noise_std: 0.0
+  negate: true
+  random_seed: 0
+random_seed: 0
+log_interval: 1
+log_level: info
+num_opt_steps: 10
+wandb_host: null
+wandb_mode: disabled
+project_name: sherpa
+exp_name: dry_run
+job_name: dummy-lxk6zoy6
+__version__: unknown version
+dtype: float32
+output_dir: /content/drive/MyDrive/Project
+num_test_fns: 1
+max_sequences: null
+hyperparameter_ranges:
+  survival_quantile:
+  - 0.1
+
+[2026-12-05 23:06:25,806][__main__][INFO] - Current full config: {'optimizer': {'_target_': 'holo.optim.DiscreteEvolution', 'mutation_prob': 0.00015, 'recombine_prob': 0.0882, 'num_particles': 10000, 'survival_quantile': 0.1}, 'test_function': {'_target_': 'holo.test_functions.closed_form.Ehrlich', 'num_states': 32, 'dim': 32, 'num_motifs': 4, 'motif_length': 4, 'quantization': 4, 'noise_std': 0.0, 'negate': True, 'random_seed': 50494}, 'random_seed': 0, 'log_interval': 1, 'log_level': 'info', 'num_opt_steps': 10, 'wandb_host': None, 'wandb_mode': 'disabled', 'project_name': 'sherpa', 'exp_name': 'dry_run', 'job_name': 'dummy-lxk6zoy6', '__version__': 'unknown version', 'dtype': 'float32', 'output_dir': '/content/drive/MyDrive/Project', 'num_test_fns': 1, 'max_sequences': None, 'hyperparameter_ranges': {'survival_quantile': [0.1]}}
+[2026-12-05 23:06:25,998][__main__][INFO] - Test function: Ehrlich(num_states=32, dim=32, num_motifs=4, motifs=[motif_0: [23, 21, 10, 27], motif_1: [14, 9, 31, 9], motif_2: [31, 29, 6, 21], motif_3: [10, 10, 8, 11]], spacings=[spacing_0: [2, 1, 3], spacing_1: [1, 2, 2], spacing_2: [2, 2, 1], spacing_3: [2, 3, 1]], quantization=4, noise_std=0.0, negate=True, random_seed=50494)
+[2026-12-05 23:06:26,144][__main__][INFO] - Known optimal solution: tensor([23, 23, 21, 10, 10, 10, 27, 14,  9,  9, 31, 31,  9, 31, 31, 29, 29,  6,
+        21, 10, 10, 10, 10, 10,  8, 11, 11, 11, 11, 11, 11, 11],
+       device='cuda:0')
+[2026-12-05 23:06:27,516][__main__][INFO] - Searching for solution with optimal value -1.0...
+[2026-12-05 23:06:31,639][root][INFO] - 44 total particles stored at iter 0.
+[2026-12-05 23:06:31,650][__main__][INFO] - Step 0: Loss -0.015625
+[2026-12-05 23:06:36,544][root][INFO] - 91 total particles stored at iter 1.
+[2026-12-05 23:06:36,546][__main__][INFO] - Step 1: Loss -0.015625
+[2026-12-05 23:06:40,918][root][INFO] - 132 total particles stored at iter 2.
+[2026-12-05 23:06:40,920][__main__][INFO] - Step 2: Loss -0.03125
+[2026-12-05 23:06:46,296][root][INFO] - 159 total particles stored at iter 3.
+[2026-12-05 23:06:46,297][__main__][INFO] - Step 3: Loss -0.03125
+[2026-12-05 23:06:52,813][root][INFO] - 191 total particles stored at iter 4.
+[2026-12-05 23:06:52,815][__main__][INFO] - Step 4: Loss -0.03125
+[2026-12-05 23:06:56,742][root][INFO] - 227 total particles stored at iter 5.
+[2026-12-05 23:06:56,743][__main__][INFO] - Step 5: Loss -0.03125
+[2026-12-05 23:07:00,610][root][INFO] - 265 total particles stored at iter 6.
+[2026-12-05 23:07:00,611][__main__][INFO] - Step 6: Loss -0.03125
+[2026-12-05 23:07:05,377][root][INFO] - 304 total particles stored at iter 7.
+[2026-12-05 23:07:05,379][__main__][INFO] - Step 7: Loss -0.03125
+[2026-12-05 23:07:09,404][root][INFO] - 323 total particles stored at iter 8.
+[2026-12-05 23:07:09,406][__main__][INFO] - Step 8: Loss -0.03125
+[2026-12-05 23:07:13,269][root][INFO] - 365 total particles stored at iter 9.
+[2026-12-05 23:07:13,270][__main__][INFO] - Step 9: Loss -0.03125
+[2026-12-05 23:07:13,272][__main__][INFO] - Best solution: tensor([12, 31,  2,  4, 15, 11, 14, 15, 12, 31, 11, 10, 25,  1, 21, 11, 19, 24,
+        22,  5, 17, 27,  1, 14, 31, 28, 16, 15, 11, 14, 16, 15],
+       device='cuda:0')
+[2026-12-05 23:07:13,275][root][INFO] - 365 particle and score pairs.
+[2026-12-05 23:07:13,279][root][INFO] - Writing 365 rows to /content/drive/MyDrive/Project/plain_pairs.jsonl.
