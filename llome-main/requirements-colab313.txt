@@ -1,0 +1,67 @@
+# Python 3.13 environment for the ES (blackbox) path.
+#
+# requirements.txt remains the record of the paper's environment (pip-compile, Python
+# 3.10). It CANNOT be installed on 3.13: torch==2.3.1 has no cp313 wheel and no sdist,
+# and no numpy 1.x release has a cp313 wheel at all.
+#
+# The two pins that matter, and why:
+#
+#   trl==0.19.1
+#       Last release that still ships `DataCollatorForCompletionOnlyLM` and
+#       `SFTConfig.max_seq_length`. trl 1.x removes both; the collator's replacement
+#       (`SFTConfig.completion_only_loss`) expects a prompt/completion dataset schema,
+#       so adopting it would mean rewriting the SFT masking path -- the exact mechanism
+#       that decides what the warm-start model learns.
+#       Requires transformers>=4.51.0, accelerate>=1.4.0.
+#
+#   transformers==4.57.6
+#       Latest 4.x. Still provides `include_inputs_for_metrics`, `warmup_ratio`,
+#       `eval_strategy` and `batch_eval_metrics`, all of which
+#       config/finetune/pythia-2.8b_edit_pairs.yaml sets. transformers 5.x removes the
+#       first two, which would force config edits and put much more drift underneath
+#       Seq2SeqSFTTrainer's Trainer-method overrides.
+#
+# pytorch-holo is deliberately NOT listed. It declares `numpy<2.0`, which is
+# unsatisfiable on 3.13. Install it separately, without its dependency metadata:
+#
+#     pip install --no-deps pytorch-holo==0.0.5
+#
+# That is safe: holo/test_functions/closed_form/_ehrlich.py imports no numpy, the
+# package uses no numpy-2.0-removed APIs, and 0.0.5's one added kwarg
+# `epistasis_factor` defaults to 0.0, which makes `_cubic_response` the identity --
+# numerically identical to the pinned 0.0.1. holo's own runtime deps (botorch,
+# hydra-core, pandas, pooch, wandb, torch) are supplied below.
+#
+# torch, numpy and scipy are deliberately unpinned: use whatever Colab ships for 3.13.
+#
+# NOT supported by this file: marge.py, dpo.py, marge_trainer.py,
+# pref_tuning_trainer.py. They need PreTrainedModelWrapper, RunningMoments,
+# trl_sanitze_kwargs_for_tagging and DPOScriptArguments, none of which exist in trl
+# 0.19.1. Only the ES path is in scope.
+
+transformers==4.57.6
+trl==0.19.1
+
+accelerate>=1.4.0
+datasets>=3.0
+peft>=0.14
+
+hydra-core>=1.3
+omegaconf>=2.3
+
+# holo's runtime dependencies, supplied by hand because it is installed --no-deps
+botorch>=0.12
+pooch>=1.8
+
+# synthetic_dataset_formatter / synthetic_dataset_lib
+pynndescent>=0.5.13
+pandas>=2.0
+
+# file_handler, logging, progress
+s3fs>=2024.6
+wandb>=0.17
+tqdm>=4.66
+rich>=13.0
+
+# es_trainer_test.py / es_integration_test.py
+pytest>=8.0

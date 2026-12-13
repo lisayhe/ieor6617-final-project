@@ -1,0 +1,69 @@
+# CPU smoke path for the blackbox-optimization inner loop.
+#
+# ES needs no backward pass -- every objective evaluation is a forward-only generate()
+# -- so unlike the SFT / DPO / MargE stages this pipeline can complete without CUDA.
+# `es` has no slurm_args block, which makes train_es() run it inline via subprocess
+# instead of sbatch (see run_pipeline.train_es).
+#
+# NOTE: `initial_model` must already be in the local HuggingFace cache; this config does
+# not avoid the one-time model download, it only avoids the GPU.
+defaults:
+  - pipeline_sanity_check_no_s3
+  - _self_
+
+run_name: sanity_check_es
+job_submission_system: local
+initial_model: "EleutherAI/pythia-14m"
+sanity_check: True
+
+# Skip the gradient-based rounds entirely: this config exists to exercise ES.
+num_sft_rounds: 0
+num_dpo_rounds: 0
+num_marge_rounds: 0
+num_es_rounds: 1
+
+# Keep the GA cheap -- small alphabet and short sequences so generation is fast on CPU.
+evol_dataset_gen:
+  args:
+    optimizer:
+      num_particles: 500
+      mutation_prob: 0.005
+    test_function:
+      num_states: 8
+      dim: 16
+      num_motifs: 2
+      motif_length: 2
+      quantization: 2
+    num_opt_steps: 5
+
+es:
+  args:
+    es_config:
+      num_es_steps: 3
+      population_size: 4         # 2 antithetic pairs -- enough to exercise the path
+      sigma_init: 0.05
+      lr_theta: 0.05
+      lr_sigma: 0.05
+      learn_sigma: true
+      rank_shaping: true
+      antithetic: true
+      num_objective_prompts: 4
+      objective_batch_size: 4
+      max_new_tokens: 48
+      common_random_numbers: true
+      eval_seed: 1234
+      eval_every: 1
+      save_every: 0
+      keep_best: true
+      seed: 0
+    model_config:
+      use_peft: true
+      lora_r: 4
+      lora_alpha: 8
+      lora_dropout: 0.0
+      lora_target_modules: "[query_key_value]"
+    test_fn_type: "ehrlich"
+    wandb_mode: "disabled"
+    project_name: "es"
+    exp_name: "sanity_check_es"
+  # deliberately no slurm_args -> train_es() runs it locally

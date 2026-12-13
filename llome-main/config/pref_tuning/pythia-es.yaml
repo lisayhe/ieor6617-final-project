@@ -1,0 +1,76 @@
+defaults:
+  - _self_
+
+# Blackbox-optimization inner loop (evolution strategies over LoRA parameters).
+# Counterpart to pythia-2.8b-marge.yaml / pythia-2.8b-dpo.yaml.
+
+es_config:
+  output_dir: ???
+  run_name: ???
+  seed: 0
+  log_level: "info"
+
+  # --- search loop ---
+  num_es_steps: 50
+  population_size: 32      # total F evaluations per step (antithetic -> 16 base draws)
+  sigma_init: 0.02
+  lr_theta: 0.05
+  lr_sigma: 0.02
+
+  # The bonus question. learn_sigma=false is the isotropic N(0, I_d) of Eq. 9/10;
+  # learn_sigma=true learns a per-coordinate sigma by separable NES.
+  learn_sigma: true
+  sigma_min: 0.0001
+  sigma_max: 1.0
+
+  # rank_shaping=false reproduces the literal Eq. 10 estimator (raw F as weights).
+  rank_shaping: true
+  antithetic: true
+
+  # --- objective ---
+  num_objective_prompts: 32
+  objective_batch_size: 16
+  max_new_tokens: 256
+  generation_temperature: 1.0
+  generation_do_sample: true
+  common_random_numbers: true
+  eval_seed: 1234
+
+  # Scalarization of F. Ehrlich rewards are ~1e-2 while the rate terms are in [0, 1],
+  # hence reward_scale. Starting point, not tuned -- sweep these.
+  reward_weight: 1.0
+  reward_scale: 100.0
+  feasible_weight: 1.0
+  parsable_weight: 0.5
+  repeat_penalty: 0.5
+
+  # --- bookkeeping ---
+  eval_every: 1
+  save_every: 10
+  keep_best: true
+
+model_config:
+  model_name_or_path: "EleutherAI/pythia-14m"
+  attn_implementation: "eager"
+  torch_dtype: null
+  # theta = the LoRA adapter. REQUIRED: es.py refuses to run without it.
+  use_peft: true
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.0        # dropout would be uncontrolled noise in F(theta)
+  lora_target_modules: ["query_key_value"]   # GPTNeoX attention projection
+
+# data
+data_fp: ???               # dense_pairs.jsonl from the formatter
+test_fn_fp: ???            # ehrlich.jsonl from the GA stage
+test_fn_type: "ehrlich"
+
+# instrumentation
+log_level: "info"
+wandb_host: null
+wandb_mode: "online"
+project_name: "es"
+exp_name: "es_pythia"
+job_name: null
+s3_output_dir: null
+__version__: null
